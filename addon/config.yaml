@@ -1,5 +1,5 @@
-name: LUFTaTOR (Development)
-version: 1.1.0-dev
+name: LUFTaTOR (HRI/VR test)
+version: 1.1.0-dev.hri1
 slug: luftator-dev
 stage: experimental
 description: LUFTaTOR Home Assistant Add-on (Development Version)
