@@ -283,7 +283,12 @@ export class ValveManager implements ValveController {
       "_supply_temperature",
       "_temperature_profile",
       "_unit_sn",
-    ].some((suffix) => entityId.toLowerCase().endsWith(suffix));
+    ].some((suffix) => {
+      // HA appends _<n> to entity_ids on registry collisions (e.g. number.luftator_duration_2),
+      // so strip a trailing numeric suffix before matching to keep such duplicates excluded too.
+      const normalizedId = entityId.toLowerCase().replace(/_\d+$/, "");
+      return normalizedId.endsWith(suffix);
+    });
 
     return !isNonValveEntity;
   }
