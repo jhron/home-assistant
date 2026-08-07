@@ -14,7 +14,7 @@ type HRULogic interface {
 
 func main() {
 	if len(os.Args) < 3 {
-		fmt.Fprintln(os.Stderr, "Error: missing argument. Usage: hru_simulator <port> <xvent|meltem|atrea-rd5|atrea-am|korado>")
+		fmt.Fprintln(os.Stderr, "Error: missing argument. Usage: hru_simulator <port> <xvent|meltem|atrea-rd5|atrea-am|korado|zehnder|hri-vr>")
 		os.Exit(1)
 	}
 
@@ -32,8 +32,10 @@ func main() {
 		logic = NewKorado()
 	case "zehnder":
 		logic = NewZehnder()
+	case "hri-vr":
+		logic = NewHriVr()
 	default:
-		fmt.Fprintf(os.Stderr, "Error: unknown HRU type '%s'. Valid options: xvent, meltem, atrea-rd5, atrea-am, korado, zehnder\n", os.Args[1])
+		fmt.Fprintf(os.Stderr, "Error: unknown HRU type '%s'. Valid options: xvent, meltem, atrea-rd5, atrea-am, korado, zehnder, hri-vr\n", os.Args[1])
 		os.Exit(1)
 	}
 
