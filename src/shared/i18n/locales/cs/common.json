@@ -64,7 +64,17 @@
     "roomHumidity": "Vnitřní relativní vlhkost",
     "outsideTemperature": "Venkovní teplota",
     "supplyTemperature": "Přívodní teplota",
-    "temperatureProfile": "Teplotní profil"
+    "temperatureProfile": "Teplotní profil",
+    "renewal": "Výměna vzduchu",
+    "renewalActive": "Výměna vzduchu běží",
+    "renewalDamper": "Klapka výměny vzduchu",
+    "dehumidify": "Odvlhčování",
+    "dehumidifyActive": "Odvlhčování běží",
+    "season": "Sezóna",
+    "seasons": { "winter": "Zima", "summer": "Léto" },
+    "resetAlarms": "Reset alarmů",
+    "supplyHumidity": "Vlhkost přívodu",
+    "compressor": "Kompresor"
   },
   "settings": {
     "title": "Nastavení",

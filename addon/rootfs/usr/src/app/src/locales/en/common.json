@@ -64,7 +64,17 @@
     "roomHumidity": "Room relative humidity",
     "outsideTemperature": "Outside temperature",
     "supplyTemperature": "Supply temperature",
-    "temperatureProfile": "Temperature profile"
+    "temperatureProfile": "Temperature profile",
+    "renewal": "Air renewal",
+    "renewalActive": "Renewal running",
+    "renewalDamper": "Renewal damper",
+    "dehumidify": "Dehumidification",
+    "dehumidifyActive": "Dehumidification running",
+    "season": "Season",
+    "seasons": { "winter": "Winter", "summer": "Summer" },
+    "resetAlarms": "Reset alarms",
+    "supplyHumidity": "Supply humidity",
+    "compressor": "Compressor"
   },
   "valves": {
     "title": "LUFTaTOR Zones",
