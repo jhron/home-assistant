@@ -35,7 +35,7 @@ func main() {
 	case "hri-vr":
 		logic = NewHriVr()
 	default:
-		fmt.Fprintf(os.Stderr, "Error: unknown HRU type '%s'. Valid options: xvent, meltem, atrea-rd5, atrea-am, korado, zehnder, hri-vr\n", os.Args[1])
+		fmt.Fprintf(os.Stderr, "Error: unknown HRU type '%s'. Valid options: xvent, meltem, atrea-rd5, atrea-am, korado, zehnder, hri-vr\n", os.Args[2])
 		os.Exit(1)
 	}
 
