@@ -171,18 +171,45 @@
   "interface-type": "modbus-tcp",
   "integration": {
     "read": [
-      { "type": "assignment", "variable": "$power", "value": { "function": "modbus_read_holding", "args": [66] } },
-      { "type": "assignment", "variable": "$extractFlow", "value": { "function": "modbus_read_holding", "args": [76] } },
-      { "type": "assignment", "variable": "$renewal", "value": { "function": "modbus_read_discrete", "args": [22] } },
-      { "type": "assignment", "variable": "$dehumidify", "value": { "function": "modbus_read_discrete", "args": [19] } },
-      { "type": "assignment", "variable": "$season", "value": { "function": "modbus_read_discrete", "args": [23] } },
-      { "type": "assignment", "variable": "$resetAlarms", "value": { "function": "modbus_read_discrete", "args": [35] } },
+      {
+        "type": "assignment",
+        "variable": "$power",
+        "value": { "function": "modbus_read_holding", "args": [66] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$extractFlow",
+        "value": { "function": "modbus_read_holding", "args": [76] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$renewal",
+        "value": { "function": "modbus_read_discrete", "args": [22] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$dehumidify",
+        "value": { "function": "modbus_read_discrete", "args": [19] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$season",
+        "value": { "function": "modbus_read_discrete", "args": [23] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$resetAlarms",
+        "value": { "function": "modbus_read_discrete", "args": [35] }
+      },
       {
         "type": "assignment",
         "variable": "$supplyTemperature",
         "value": {
           "function": "multiply",
-          "args": [{ "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [1] }] }, 0.1]
+          "args": [
+            { "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [1] }] },
+            0.1
+          ]
         }
       },
       {
@@ -190,7 +217,10 @@
         "variable": "$outsideTemperature",
         "value": {
           "function": "multiply",
-          "args": [{ "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [41] }] }, 0.1]
+          "args": [
+            { "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [41] }] },
+            0.1
+          ]
         }
       },
       {
@@ -198,26 +228,79 @@
         "variable": "$roomTemperature",
         "value": {
           "function": "multiply",
-          "args": [{ "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [90] }] }, 0.1]
+          "args": [
+            { "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [90] }] },
+            0.1
+          ]
         }
       },
-      { "type": "assignment", "variable": "$roomHumidity", "value": { "function": "modbus_read_holding", "args": [89] } },
-      { "type": "assignment", "variable": "$supplyHumidity", "value": { "function": "modbus_read_holding", "args": [31] } },
-      { "type": "assignment", "variable": "$renewalDamper", "value": { "function": "modbus_read_holding", "args": [25] } },
-      { "type": "assignment", "variable": "$compressor", "value": { "function": "modbus_read_discrete", "args": [8] } },
-      { "type": "assignment", "variable": "$renewalActive", "value": { "function": "modbus_read_discrete", "args": [4] } },
-      { "type": "assignment", "variable": "$dehumidifyActive", "value": { "function": "modbus_read_discrete", "args": [1] } },
-      { "type": "assignment", "variable": "$error", "value": { "function": "modbus_read_discrete", "args": [34] } },
-      { "type": "assignment", "variable": "$filterDirty", "value": { "function": "modbus_read_discrete", "args": [56] } }
+      {
+        "type": "assignment",
+        "variable": "$roomHumidity",
+        "value": { "function": "modbus_read_holding", "args": [89] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$supplyHumidity",
+        "value": { "function": "modbus_read_holding", "args": [31] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$renewalDamper",
+        "value": { "function": "modbus_read_holding", "args": [25] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$compressor",
+        "value": { "function": "modbus_read_discrete", "args": [8] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$renewalActive",
+        "value": { "function": "modbus_read_discrete", "args": [4] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$dehumidifyActive",
+        "value": { "function": "modbus_read_discrete", "args": [1] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$error",
+        "value": { "function": "modbus_read_discrete", "args": [34] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$filterDirty",
+        "value": { "function": "modbus_read_discrete", "args": [56] }
+      }
     ],
     "write": [
       { "type": "action", "expression": { "function": "modbus_write_coil", "args": [18, 1] } },
-      { "type": "action", "expression": { "function": "modbus_write_holding", "args": [66, "$power"] } },
-      { "type": "action", "expression": { "function": "modbus_write_holding", "args": [76, "$extractFlow"] } },
-      { "type": "action", "expression": { "function": "modbus_write_coil", "args": [22, "$renewal"] } },
-      { "type": "action", "expression": { "function": "modbus_write_coil", "args": [19, "$dehumidify"] } },
-      { "type": "action", "expression": { "function": "modbus_write_coil", "args": [23, "$season"] } },
-      { "type": "action", "expression": { "function": "modbus_write_coil", "args": [35, "$resetAlarms"] } }
+      {
+        "type": "action",
+        "expression": { "function": "modbus_write_holding", "args": [66, "$power"] }
+      },
+      {
+        "type": "action",
+        "expression": { "function": "modbus_write_holding", "args": [76, "$extractFlow"] }
+      },
+      {
+        "type": "action",
+        "expression": { "function": "modbus_write_coil", "args": [22, "$renewal"] }
+      },
+      {
+        "type": "action",
+        "expression": { "function": "modbus_write_coil", "args": [19, "$dehumidify"] }
+      },
+      {
+        "type": "action",
+        "expression": { "function": "modbus_write_coil", "args": [23, "$season"] }
+      },
+      {
+        "type": "action",
+        "expression": { "function": "modbus_write_coil", "args": [35, "$resetAlarms"] }
+      }
     ],
     "keepAlive": {
       "period": 30000,
