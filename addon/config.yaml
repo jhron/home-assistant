@@ -36,4 +36,3 @@ schema:
   mqtt_port: int(1,65535)
   mqtt_user: str?
   mqtt_password: str?
-image: "ghcr.io/luftuj-cz/{arch}-addon-luftuj-dev"
