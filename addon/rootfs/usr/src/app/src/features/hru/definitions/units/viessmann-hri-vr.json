@@ -41,7 +41,7 @@
     {
       "name": "dehumidify",
       "type": "boolean",
-      "editable": true,
+      "editable": false,
       "onDashboard": true,
       "label": { "text": "hru.dehumidify", "translate": true },
       "class": "flag",
@@ -50,7 +50,7 @@
     {
       "name": "season",
       "type": "select",
-      "editable": true,
+      "editable": false,
       "onDashboard": true,
       "label": { "text": "hru.season", "translate": true },
       "class": "mode",
@@ -58,15 +58,6 @@
         { "value": 0, "label": { "text": "hru.seasons.winter", "translate": true } },
         { "value": 1, "label": { "text": "hru.seasons.summer", "translate": true } }
       ]
-    },
-    {
-      "name": "resetAlarms",
-      "type": "boolean",
-      "editable": true,
-      "onDashboard": true,
-      "label": { "text": "hru.resetAlarms", "translate": true },
-      "class": "flag",
-      "flag": "positive"
     },
     {
       "name": "supplyTemperature",
@@ -198,11 +189,6 @@
       },
       {
         "type": "assignment",
-        "variable": "$resetAlarms",
-        "value": { "function": "modbus_read_discrete", "args": [35] }
-      },
-      {
-        "type": "assignment",
         "variable": "$supplyTemperature",
         "value": {
           "function": "multiply",
@@ -288,18 +274,6 @@
       {
         "type": "action",
         "expression": { "function": "modbus_write_coil", "args": [22, "$renewal"] }
-      },
-      {
-        "type": "action",
-        "expression": { "function": "modbus_write_coil", "args": [19, "$dehumidify"] }
-      },
-      {
-        "type": "action",
-        "expression": { "function": "modbus_write_coil", "args": [23, "$season"] }
-      },
-      {
-        "type": "action",
-        "expression": { "function": "modbus_write_coil", "args": [35, "$resetAlarms"] }
       }
     ],
     "keepAlive": {
