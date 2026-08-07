@@ -1,0 +1,1 @@
+import{t as e}from"./client-Du3Jrb38.js";async function t(){return e.get(`/api/hru/units`)}export{t};
