@@ -2,6 +2,28 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
+## [1.1.0-dev.hri5] - 2026-08-12
+
+### Fixed
+- viessmann-hri-vr: register/coil map corrected against the real unit
+  (Under-tree VR300S, app SW 2.2, calibrated on site 2026-08-10/11).
+  The previous map was written from the HRI-VR Rev.01 document which does
+  not match this firmware (holding registers only go 0-39).
+  - power: holding 66 -> 11 (summer supply flow; unit rejects <150 m3/h)
+  - extractFlow: holding 76 -> 15 (bath extraction, summer)
+  - renewal: coil 22 -> 4; dehumidify: 19 -> 1; season: 23 -> 5
+  - supplyTemperature: holding 1 -> 3; outsideTemperature: 41 -> 36;
+    roomTemperature: 90 -> 1; roomHumidity: 89 -> 2 (stored x10)
+  - removed variables with no data source on SW 2.2: supplyHumidity
+    (reg 31 is the AO ceiling), renewalDamper, compressor status,
+    renewalActive/dehumidifyActive duplicates
+  - removed coil-18 init write and keepAlive (no BMS watchdog on SW 2.2)
+
+### Added
+- viessmann-hri-vr: automaticMode switch (coil 10 = Autoregolaz, verified
+  read/write), humidityTarget (holding 22, x10, 40-85 %), waterInletTemperature
+  (holding 4 - water assist diagnostics)
+
 ## [1.0.9-stable] - 2026-06-15
 
 ### Added

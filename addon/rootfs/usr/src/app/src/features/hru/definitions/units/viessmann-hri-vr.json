@@ -1,6 +1,6 @@
 {
   "code": "viessmann-hri-vr",
-  "name": "Viessmann HRI/VR",
+  "name": "Viessmann HRI/VR (Under-tree VR300S, SW 2.2)",
   "modbusMinGapMs": 100,
   "variables": [
     {
@@ -10,8 +10,8 @@
       "onDashboard": true,
       "label": { "text": "hru.power", "translate": true },
       "unit": "m³/h",
-      "min": 100,
-      "max": 2000,
+      "min": 150,
+      "max": 400,
       "maxDefault": 300,
       "maxConfigurable": true,
       "step": 10,
@@ -25,7 +25,7 @@
       "label": { "text": "hru.flowOut", "translate": true },
       "unit": "m³/h",
       "min": 100,
-      "max": 2000,
+      "max": 400,
       "step": 10,
       "class": "other"
     },
@@ -46,6 +46,27 @@
       "label": { "text": "hru.dehumidify", "translate": true },
       "class": "flag",
       "flag": "positive"
+    },
+    {
+      "name": "automaticMode",
+      "type": "boolean",
+      "editable": true,
+      "onDashboard": true,
+      "label": { "text": "Automatic mode", "translate": false },
+      "class": "mode",
+      "flag": "positive"
+    },
+    {
+      "name": "humidityTarget",
+      "type": "number",
+      "editable": true,
+      "onDashboard": true,
+      "label": { "text": "Humidity target", "translate": false },
+      "unit": "%",
+      "min": 40,
+      "max": 85,
+      "step": 0.5,
+      "class": "humidity"
     },
     {
       "name": "season",
@@ -90,55 +111,19 @@
       "name": "roomHumidity",
       "type": "number",
       "editable": false,
-      "onDashboard": false,
+      "onDashboard": true,
       "label": { "text": "hru.roomHumidity", "translate": true },
       "unit": "%",
       "class": "humidity"
     },
     {
-      "name": "supplyHumidity",
-      "type": "number",
-      "editable": false,
-      "onDashboard": false,
-      "label": { "text": "hru.supplyHumidity", "translate": true },
-      "unit": "%",
-      "class": "humidity"
-    },
-    {
-      "name": "renewalDamper",
+      "name": "waterInletTemperature",
       "type": "number",
       "editable": false,
       "onDashboard": true,
-      "label": { "text": "hru.renewalDamper", "translate": true },
-      "unit": "%",
-      "class": "other"
-    },
-    {
-      "name": "compressor",
-      "type": "boolean",
-      "editable": false,
-      "onDashboard": true,
-      "label": { "text": "hru.compressor", "translate": true },
-      "class": "flag",
-      "flag": "positive"
-    },
-    {
-      "name": "renewalActive",
-      "type": "boolean",
-      "editable": false,
-      "onDashboard": true,
-      "label": { "text": "hru.renewalActive", "translate": true },
-      "class": "flag",
-      "flag": "positive"
-    },
-    {
-      "name": "dehumidifyActive",
-      "type": "boolean",
-      "editable": false,
-      "onDashboard": true,
-      "label": { "text": "hru.dehumidifyActive", "translate": true },
-      "class": "flag",
-      "flag": "positive"
+      "label": { "text": "Water inlet", "translate": false },
+      "unit": "˚C",
+      "class": "temperature"
     },
     {
       "name": "error",
@@ -165,27 +150,40 @@
       {
         "type": "assignment",
         "variable": "$power",
-        "value": { "function": "modbus_read_holding", "args": [66] }
+        "value": { "function": "modbus_read_holding", "args": [11] }
       },
       {
         "type": "assignment",
         "variable": "$extractFlow",
-        "value": { "function": "modbus_read_holding", "args": [76] }
+        "value": { "function": "modbus_read_holding", "args": [15] }
       },
       {
         "type": "assignment",
         "variable": "$renewal",
-        "value": { "function": "modbus_read_discrete", "args": [22] }
+        "value": { "function": "modbus_read_discrete", "args": [4] }
       },
       {
         "type": "assignment",
         "variable": "$dehumidify",
-        "value": { "function": "modbus_read_discrete", "args": [19] }
+        "value": { "function": "modbus_read_discrete", "args": [1] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$automaticMode",
+        "value": { "function": "modbus_read_discrete", "args": [10] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$humidityTarget",
+        "value": {
+          "function": "multiply",
+          "args": [{ "function": "modbus_read_holding", "args": [22] }, 0.1]
+        }
       },
       {
         "type": "assignment",
         "variable": "$season",
-        "value": { "function": "modbus_read_discrete", "args": [23] }
+        "value": { "function": "modbus_read_discrete", "args": [5] }
       },
       {
         "type": "assignment",
@@ -193,7 +191,7 @@
         "value": {
           "function": "multiply",
           "args": [
-            { "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [1] }] },
+            { "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [3] }] },
             0.1
           ]
         }
@@ -204,7 +202,7 @@
         "value": {
           "function": "multiply",
           "args": [
-            { "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [41] }] },
+            { "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [36] }] },
             0.1
           ]
         }
@@ -215,7 +213,7 @@
         "value": {
           "function": "multiply",
           "args": [
-            { "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [90] }] },
+            { "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [1] }] },
             0.1
           ]
         }
@@ -223,32 +221,21 @@
       {
         "type": "assignment",
         "variable": "$roomHumidity",
-        "value": { "function": "modbus_read_holding", "args": [89] }
+        "value": {
+          "function": "multiply",
+          "args": [{ "function": "modbus_read_holding", "args": [2] }, 0.1]
+        }
       },
       {
         "type": "assignment",
-        "variable": "$supplyHumidity",
-        "value": { "function": "modbus_read_holding", "args": [31] }
-      },
-      {
-        "type": "assignment",
-        "variable": "$renewalDamper",
-        "value": { "function": "modbus_read_holding", "args": [25] }
-      },
-      {
-        "type": "assignment",
-        "variable": "$compressor",
-        "value": { "function": "modbus_read_discrete", "args": [8] }
-      },
-      {
-        "type": "assignment",
-        "variable": "$renewalActive",
-        "value": { "function": "modbus_read_discrete", "args": [4] }
-      },
-      {
-        "type": "assignment",
-        "variable": "$dehumidifyActive",
-        "value": { "function": "modbus_read_discrete", "args": [1] }
+        "variable": "$waterInletTemperature",
+        "value": {
+          "function": "multiply",
+          "args": [
+            { "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [4] }] },
+            0.1
+          ]
+        }
       },
       {
         "type": "assignment",
@@ -262,25 +249,32 @@
       }
     ],
     "write": [
-      { "type": "action", "expression": { "function": "modbus_write_coil", "args": [18, 1] } },
       {
         "type": "action",
-        "expression": { "function": "modbus_write_holding", "args": [66, "$power"] }
+        "expression": { "function": "modbus_write_holding", "args": [11, "$power"] }
       },
       {
         "type": "action",
-        "expression": { "function": "modbus_write_holding", "args": [76, "$extractFlow"] }
+        "expression": { "function": "modbus_write_holding", "args": [15, "$extractFlow"] }
       },
       {
         "type": "action",
-        "expression": { "function": "modbus_write_coil", "args": [22, "$renewal"] }
+        "expression": { "function": "modbus_write_coil", "args": [4, "$renewal"] }
+      },
+      {
+        "type": "action",
+        "expression": { "function": "modbus_write_coil", "args": [10, "$automaticMode"] }
+      },
+      {
+        "type": "action",
+        "expression": {
+          "function": "modbus_write_holding",
+          "args": [
+            22,
+            { "function": "round", "args": [{ "function": "multiply", "args": ["$humidityTarget", 10] }] }
+          ]
+        }
       }
-    ],
-    "keepAlive": {
-      "period": 30000,
-      "commands": [
-        { "type": "action", "expression": { "function": "modbus_write_coil", "args": [18, 1] } }
-      ]
-    }
+    ]
   }
 }
