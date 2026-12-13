@@ -2,6 +2,20 @@
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [1.1.3-stable.hri7] - 2026-12-13
+
+Fork jhron/home-assistant for Casa Ivrea (Viessmann HRI/VR), not an upstream release.
+
+### Fixed
+
+- **Viessmann HRI/VR**: A write that leaves out some of the unit's values (for example a mode without a
+  humidity target) no longer sends 0 to the unit for them. The definition sets `defaultValue`: power 150 m³/h,
+  extract flow 110 m³/h, humidity target 60 %, air renewal and automatic mode off.
+- **Simulator**: The `hri-vr` profile follows the register map calibrated on the real VR300S SW 2.2, the map
+  the unit definition uses (holdings 0-39, supply flow 11, extract flow 15, humidity target 22, coils 1, 4, 5
+  and 10). Writes no longer fail with IllegalDataAddress. A test checks that the simulator answers every
+  read and write the definition makes.
+
 ## [1.1.3-stable.hri6] - 2026-12-13
 
 Fork jhron/home-assistant for Casa Ivrea (Viessmann HRI/VR), not an upstream release.
