@@ -1,0 +1,1 @@
+import{t as e}from"./client-7KLI7KVM.js";async function t(){return e.get(`/api/hru/units`)}export{t};
