@@ -14,6 +14,7 @@
       "max": 400,
       "maxDefault": 300,
       "maxConfigurable": true,
+      "defaultValue": 150,
       "step": 10,
       "class": "power"
     },
@@ -26,6 +27,7 @@
       "unit": "m³/h",
       "min": 100,
       "max": 400,
+      "defaultValue": 110,
       "step": 10,
       "class": "other"
     },
@@ -35,6 +37,7 @@
       "editable": true,
       "onDashboard": true,
       "label": { "text": "hru.renewal", "translate": true },
+      "defaultValue": 0,
       "class": "flag",
       "flag": "positive"
     },
@@ -53,6 +56,7 @@
       "editable": true,
       "onDashboard": true,
       "label": { "text": "Automatic mode", "translate": false },
+      "defaultValue": 0,
       "class": "mode",
       "flag": "positive"
     },
@@ -65,6 +69,7 @@
       "unit": "%",
       "min": 40,
       "max": 85,
+      "defaultValue": 60,
       "step": 0.5,
       "class": "humidity"
     },
