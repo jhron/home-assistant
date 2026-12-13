@@ -1,0 +1,283 @@
+{
+  "code": "viessmann-hri-vr",
+  "name": "Viessmann HRI/VR (Under-tree VR300S, SW 2.2)",
+  "modbusMinGapMs": 100,
+  "variables": [
+    {
+      "name": "power",
+      "type": "number",
+      "editable": true,
+      "onDashboard": true,
+      "label": { "text": "hru.power", "translate": true },
+      "unit": "m³/h",
+      "min": 150,
+      "max": 400,
+      "maxDefault": 300,
+      "maxConfigurable": true,
+      "step": 10,
+      "class": "power"
+    },
+    {
+      "name": "extractFlow",
+      "type": "number",
+      "editable": true,
+      "onDashboard": true,
+      "label": { "text": "hru.flowOut", "translate": true },
+      "unit": "m³/h",
+      "min": 100,
+      "max": 400,
+      "step": 10,
+      "class": "other"
+    },
+    {
+      "name": "renewal",
+      "type": "boolean",
+      "editable": true,
+      "onDashboard": true,
+      "label": { "text": "hru.renewal", "translate": true },
+      "class": "flag",
+      "flag": "positive"
+    },
+    {
+      "name": "dehumidify",
+      "type": "boolean",
+      "editable": false,
+      "onDashboard": true,
+      "label": { "text": "hru.dehumidify", "translate": true },
+      "class": "flag",
+      "flag": "positive"
+    },
+    {
+      "name": "automaticMode",
+      "type": "boolean",
+      "editable": true,
+      "onDashboard": true,
+      "label": { "text": "Automatic mode", "translate": false },
+      "class": "mode",
+      "flag": "positive"
+    },
+    {
+      "name": "humidityTarget",
+      "type": "number",
+      "editable": true,
+      "onDashboard": true,
+      "label": { "text": "Humidity target", "translate": false },
+      "unit": "%",
+      "min": 40,
+      "max": 85,
+      "step": 0.5,
+      "class": "humidity"
+    },
+    {
+      "name": "season",
+      "type": "select",
+      "editable": false,
+      "onDashboard": true,
+      "label": { "text": "hru.season", "translate": true },
+      "class": "mode",
+      "options": [
+        { "value": 0, "label": { "text": "hru.seasons.winter", "translate": true } },
+        { "value": 1, "label": { "text": "hru.seasons.summer", "translate": true } }
+      ]
+    },
+    {
+      "name": "supplyTemperature",
+      "type": "number",
+      "editable": false,
+      "onDashboard": true,
+      "label": { "text": "hru.supplyTemperature", "translate": true },
+      "unit": "°C",
+      "class": "temperature"
+    },
+    {
+      "name": "outsideTemperature",
+      "type": "number",
+      "editable": false,
+      "onDashboard": true,
+      "label": { "text": "hru.outsideTemperature", "translate": true },
+      "unit": "°C",
+      "class": "temperature"
+    },
+    {
+      "name": "roomTemperature",
+      "type": "number",
+      "editable": false,
+      "onDashboard": true,
+      "label": { "text": "hru.roomTemperature", "translate": true },
+      "unit": "°C",
+      "class": "temperature"
+    },
+    {
+      "name": "roomHumidity",
+      "type": "number",
+      "editable": false,
+      "onDashboard": true,
+      "label": { "text": "hru.roomHumidity", "translate": true },
+      "unit": "%",
+      "class": "humidity"
+    },
+    {
+      "name": "waterInletTemperature",
+      "type": "number",
+      "editable": false,
+      "onDashboard": true,
+      "label": { "text": "Water inlet", "translate": false },
+      "unit": "°C",
+      "class": "temperature"
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "editable": false,
+      "onDashboard": true,
+      "label": { "text": "hru.errorState", "translate": true },
+      "class": "flag",
+      "flag": "negative"
+    },
+    {
+      "name": "filterDirty",
+      "type": "boolean",
+      "editable": false,
+      "onDashboard": true,
+      "label": { "text": "hru.changeFilters", "translate": true },
+      "class": "flag",
+      "flag": "negative"
+    }
+  ],
+  "interface-type": "modbus-tcp",
+  "integration": {
+    "read": [
+      {
+        "type": "assignment",
+        "variable": "$power",
+        "value": { "function": "modbus_read_holding", "args": [11] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$extractFlow",
+        "value": { "function": "modbus_read_holding", "args": [15] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$renewal",
+        "value": { "function": "modbus_read_discrete", "args": [4] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$dehumidify",
+        "value": { "function": "modbus_read_discrete", "args": [1] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$automaticMode",
+        "value": { "function": "modbus_read_discrete", "args": [10] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$humidityTarget",
+        "value": {
+          "function": "multiply",
+          "args": [{ "function": "modbus_read_holding", "args": [22] }, 0.1]
+        }
+      },
+      {
+        "type": "assignment",
+        "variable": "$season",
+        "value": { "function": "modbus_read_discrete", "args": [5] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$supplyTemperature",
+        "value": {
+          "function": "multiply",
+          "args": [
+            { "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [3] }] },
+            0.1
+          ]
+        }
+      },
+      {
+        "type": "assignment",
+        "variable": "$outsideTemperature",
+        "value": {
+          "function": "multiply",
+          "args": [
+            { "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [36] }] },
+            0.1
+          ]
+        }
+      },
+      {
+        "type": "assignment",
+        "variable": "$roomTemperature",
+        "value": {
+          "function": "multiply",
+          "args": [
+            { "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [1] }] },
+            0.1
+          ]
+        }
+      },
+      {
+        "type": "assignment",
+        "variable": "$roomHumidity",
+        "value": {
+          "function": "multiply",
+          "args": [{ "function": "modbus_read_holding", "args": [2] }, 0.1]
+        }
+      },
+      {
+        "type": "assignment",
+        "variable": "$waterInletTemperature",
+        "value": {
+          "function": "multiply",
+          "args": [
+            { "function": "int16", "args": [{ "function": "modbus_read_holding", "args": [4] }] },
+            0.1
+          ]
+        }
+      },
+      {
+        "type": "assignment",
+        "variable": "$error",
+        "value": { "function": "modbus_read_discrete", "args": [34] }
+      },
+      {
+        "type": "assignment",
+        "variable": "$filterDirty",
+        "value": { "function": "modbus_read_discrete", "args": [56] }
+      }
+    ],
+    "write": [
+      {
+        "type": "action",
+        "expression": { "function": "modbus_write_holding", "args": [11, "$power"] }
+      },
+      {
+        "type": "action",
+        "expression": { "function": "modbus_write_holding", "args": [15, "$extractFlow"] }
+      },
+      {
+        "type": "action",
+        "expression": { "function": "modbus_write_coil", "args": [4, "$renewal"] }
+      },
+      {
+        "type": "action",
+        "expression": { "function": "modbus_write_coil", "args": [10, "$automaticMode"] }
+      },
+      {
+        "type": "action",
+        "expression": {
+          "function": "modbus_write_holding",
+          "args": [
+            22,
+            {
+              "function": "round",
+              "args": [{ "function": "multiply", "args": ["$humidityTarget", 10] }]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
